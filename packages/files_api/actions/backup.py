@@ -16,10 +16,13 @@ backup = Blueprint('backup', __name__)
 def _storage() -> Tuple[Storage, Callable]:
     # (try to) read the token
     try:
-        token = get_secret('tokens/dt1')
+        try:
+            token = get_secret('tokens/dt')
+        except FileNotFoundError:
+            token = get_secret('tokens/dt1')
     except FileNotFoundError:
         # no token? nothing to do
-        msg = "No secret token 'dt1' found. Cannot use backup API endpoints."
+        msg = "No secret token 'dt' or 'dt1' found. Cannot use backup API endpoints."
         logger.warning(msg)
         raise AppException(msg)
     # (try to) read the device ID
